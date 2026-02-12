@@ -77,8 +77,8 @@ export default function LeadCaptureForm({
     setLocale(segment === "gu" ? "gu" : "en");
   }, []);
 
-  function validate(values) {
-    const nextErrors = {};
+  function validate(values: any) {
+    const nextErrors: any = {};
 
     if (!values.name || values.name.trim().length < 2) {
       nextErrors.name = text.errorName;
@@ -99,7 +99,7 @@ export default function LeadCaptureForm({
     return nextErrors;
   }
 
-  function trackConversion(payload) {
+  function trackConversion(payload: any) {
     if (typeof window === "undefined") return;
 
     const trackingWindow = window as typeof window & {
@@ -123,7 +123,7 @@ export default function LeadCaptureForm({
     }
   }
 
-  async function handleSubmit(event) {
+  async function handleSubmit(event: any) {
     event.preventDefault();
     setMessage("");
 

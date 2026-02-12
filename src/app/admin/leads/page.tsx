@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 type Lead = {
@@ -34,7 +34,7 @@ function getNumber(value: string | null, fallback: number) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-export default function AdminLeadsPage() {
+function AdminLeadsPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -452,5 +452,13 @@ export default function AdminLeadsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AdminLeadsPage() {
+  return (
+    <Suspense>
+      <AdminLeadsPageInner />
+    </Suspense>
   );
 }

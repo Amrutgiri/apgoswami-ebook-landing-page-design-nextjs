@@ -30,9 +30,9 @@ export default async function Home({
   const stickyCta =
     messages.stickyCta || hero.ctaPrimary || "Get the ebook";
   const tenant = await getTenantFromHeaders();
-  const brandName = tenant?.name || hero.badge || "The Focused Reader";
-  const brandLogo = tenant?.logo;
-  const brandColor = tenant?.primaryColor;
+  const brandName = tenant && 'name' in tenant ? tenant.name : hero.badge || "The Focused Reader";
+  const brandLogo = tenant && 'logo' in tenant ? tenant.logo : undefined;
+  const brandColor = tenant && 'primaryColor' in tenant ? tenant.primaryColor : undefined;
   const primaryButtonStyle =
     brandColor && brandColor !== "#ffffff"
       ? { backgroundColor: brandColor, color: "#ffffff" }

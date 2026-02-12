@@ -21,7 +21,7 @@ export async function generateMetadata({
     : "en";
   const tenant = await getTenantFromHeaders();
   const messages = getMessages(locale);
-  const title = tenant?.name || messages.meta?.title || siteConfig.name;
+  const title = tenant && 'name' in tenant ? tenant.name : messages.meta?.title || siteConfig.name;
   const description = messages.meta?.description || siteConfig.description;
   const localeTag = locale === "gu" ? "gu_IN" : "en_US";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({
       locale: localeTag,
       type: "website",
       url: `${siteConfig.url}/${locale}`,
-      siteName: tenant?.name || siteConfig.name,
+      siteName: tenant && 'name' in tenant ? tenant.name : siteConfig.name,
       images: [
         {
           url: siteConfig.ogImage,
