@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ebook SaaS Platform
 
-## Getting Started
+Multi-tenant ebook landing + lead capture + payments + admin dashboards + email automation.
 
-First, run the development server:
-
+## 1) Quick Start
+1. Install deps:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install --legacy-peer-deps
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure `.env.local` (see **Environment Variables**).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Seed a tenant:
+```bash
+node scripts/seed-tenant.js
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run dev:
+```bash
+npm run dev
+```
 
-## Learn More
+App routes:
+- `http://localhost:3000/en`
+- `http://localhost:3000/gu`
 
-To learn more about Next.js, take a look at the following resources:
+## 2) Environment Variables
+Required (minimum):
+```
+MONGODB_URI=
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+ADMIN_JWT_SECRET=
+SUPER_ADMIN_EMAIL=
+SUPER_ADMIN_PASSWORD=
+SUPER_ADMIN_JWT_SECRET=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+NEXT_PUBLIC_RAZORPAY_KEY_ID=
+PAYMENT_AMOUNT=39
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+EMAIL_FROM="Your Brand <you@domain.com>"
+EBOOK_DOWNLOAD_URL=https://yourdomain.com/ebook.pdf
+SITE_URL=https://yourdomain.com
+CRON_SECRET=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Optional:
+```
+MAX_FOLLOWUP_EMAILS=3
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 3) Tenant Setup
+Tenant is resolved by domain or subdomain.
+- `domain` match: `tenant.domain`
+- subdomain match: `tenant.slug`
 
-## Deploy on Vercel
+Seed a tenant using `.env.local` values:
+```
+TENANT_NAME=Focused Reader
+TENANT_SLUG=default
+TENANT_DOMAIN=example.com
+TENANT_PRIMARY_COLOR=#0f172a
+TENANT_EBOOK_TITLE=The Focused Reader
+TENANT_SENDER_NAME=Focused Reader
+TENANT_SUPPORT_EMAIL=support@domain.com
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Then:
+```bash
+node scripts/seed-tenant.js
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 4) Main Features
+### Landing + Leads
+- `/[locale]` dynamic routing (`en`, `gu`)
+- Lead capture → `POST /api/leads`
+- Rate-limited per tenant + IP
+- Feature gating via `tenant.featureLimits` / `plan.featureLimits`
+- Lead limit via `tenant.maxLeads` or `plan.maxLeads`
+
+### Payments
+- Create order: `POST /api/payment/create-order`
+- Verify: `POST /api/payment/verify`
+- Stores Order + Payment + Invoice details
+
+### Emails
+- Ebook email with invoice PDF attachment
+- Follow-up sequence (Day 2, Day 5, Day 7)
+
+### Admin (tenant)
+- `/admin/login`
+- `/admin/leads` (follow-up status + resend)
+- `/admin/orders` (invoice download + export)
+- `/admin/tenant` (manage ebook + upload)
+
+### Super Admin
+- `/super-admin/login`
+- `/super-admin` (tenants, revenue, activation)
+- `/super-admin/plans` (create/activate plans)
+
+## 5) Cron
+Follow-up processing:
+```
+POST /api/cron/follow-up
+Header: x-cron-secret: <CRON_SECRET>
+```
+
+## 6) CSV Exports
+- Leads: `GET /api/admin/leads/export`
+- Orders: `GET /api/admin/orders/export`
+
+## 7) Tests & QA
+See `TESTCASES.md`.
+
