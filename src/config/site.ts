@@ -1,5 +1,8 @@
 export const siteConfig = {
   name: "Ebook Project",
-  description: "Scalable Next.js 14 starter with App Router and Tailwind.",
-  url: "http://localhost:3000",
+  description:
+    "Read smarter, remember more, and ship insights every week with The Focused Reader ebook.",
+  url: "https://focusedreader.com",
+  ogImage: "/og-image.png",
+  twitterHandle: "@focusedreader",
 };

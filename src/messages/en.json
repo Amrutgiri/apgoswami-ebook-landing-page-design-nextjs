@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "title": "The Focused Reader",
+    "description": "Read smarter, remember more, and ship insights every week with The Focused Reader ebook."
+  },
+  "hero": {
+    "badge": "The Focused Reader",
+    "headline": "Read smarter, remember more, and ship insights every week.",
+    "subheadline": "A modern ebook that turns your reading habit into a personal knowledge engine. Designed for busy founders, creators, and lifelong learners.",
+    "ctaPrimary": "Get the Ebook",
+    "ctaSecondary": "Preview Chapter",
+    "instantDownload": "Instant download",
+    "lifetimeUpdates": "Lifetime updates"
+  },
+  "leadCapture": {
+    "eyebrow": "Lead capture",
+    "title": "Want a preview before you commit?",
+    "body": "Get the first chapter and a behind-the-scenes look at the Focused Reader system. You will also receive early access to new templates and live workshops.",
+    "bullets": [
+      "Immediate PDF download",
+      "Weekly focus prompts",
+      "Priority launch pricing"
+    ]
+  },
+  "leadForm": {
+    "eyebrow": "Get the first chapter free",
+    "title": "Join the Focused Reader list",
+    "body": "Download a free chapter and get the templates when they ship.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Jordan Rivers",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@email.com",
+    "companyLabel": "Company",
+    "companyPlaceholder": "Your company",
+    "submitIdle": "Send me the chapter",
+    "submitLoading": "Submitting...",
+    "success": "Success! Redirecting you now.",
+    "errorGeneric": "We couldn't submit your request. Please try again.",
+    "errorUnknown": "Something went wrong. Try again.",
+    "errorName": "Please enter your full name.",
+    "errorEmail": "Please enter a valid email address.",
+    "errorSource": "Source is required.",
+    "errorSpam": "Spam detected.",
+    "noSpam": "No spam. Unsubscribe anytime."
+  },
+  "problemSolution": {
+    "problemTitle": "The problem",
+    "problemBody": "You read great books, but the knowledge fades fast. Notes pile up, ideas feel scattered, and momentum disappears after a few chapters.",
+    "solutionTitle": "The solution",
+    "solutionBody": "The Focused Reader gives you a proven system to absorb, retain, and transform every book into action. It blends neuroscience, habit design, and practical templates so you can keep your edge."
+  },
+  "benefits": {
+    "eyebrow": "What you get",
+    "title": "Ebook benefits",
+    "items": [
+      {
+        "title": "Focused Reading System",
+        "copy": "Turn scattered notes into a repeatable reading workflow that sticks."
+      },
+      {
+        "title": "Retention Playbooks",
+        "copy": "Use proven memory hooks so insights translate into real action."
+      },
+      {
+        "title": "Speed Without Loss",
+        "copy": "Read faster with clarity using calibrated skim and deep work blocks."
+      },
+      {
+        "title": "Note-to-Output Pipeline",
+        "copy": "Ship summaries, blog posts, or projects from every book you finish."
+      }
+    ]
+  },
+  "author": {
+    "eyebrow": "Author",
+    "name": "Jordan Hale",
+    "role": "Knowledge systems designer and former product lead.",
+    "highlight": "14+ years in product + education",
+    "title": "Built by someone who has lived the system.",
+    "body": "Jordan has helped teams at fast-growing startups convert research into strategy. The methods in this ebook are the same frameworks used to create executive summaries, workshop playbooks, and learning programs.",
+    "stats": [
+      "Led 80+ knowledge synthesis workshops",
+      "Speaker at 30+ product conferences",
+      "Designed learning systems for 12 teams",
+      "Built a 5,000-member reading community"
+    ]
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "eyebrow": "2,000+ readers",
+    "items": [
+      {
+        "quote": "I rebuilt my entire reading stack in one weekend. My notes finally turn into publishable work.",
+        "name": "Kara M.",
+        "role": "Product Strategist"
+      },
+      {
+        "quote": "The framework is simple, but it keeps me consistent. I finished four books last month.",
+        "name": "Luis R.",
+        "role": "Founder"
+      },
+      {
+        "quote": "Best money I spent this year. The focus rituals alone are worth the price.",
+        "name": "Alina P.",
+        "role": "UX Lead"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing & offer",
+    "title": "Get the complete system for less than a coffee a week.",
+    "body": "A single purchase includes the full ebook, implementation worksheets, and lifetime updates as the system evolves.",
+    "items": [
+      "120-page ebook (PDF, ePub, Kindle)",
+      "9 printable templates",
+      "Weekly focus planner",
+      "Lifetime updates"
+    ],
+    "launchPrice": "Launch price",
+    "discount": "30% off",
+    "price": "$39",
+    "oldPrice": "$59",
+    "refund": "Secure checkout. 7-day no-questions refund.",
+    "buyNow": "Buy now",
+    "teamsNote": "Prefer teams? Email for multi-seat licensing."
+  },
+  "faq": {
+    "title": "FAQ",
+    "eyebrow": "Quick answers",
+    "items": [
+      {
+        "question": "Is this ebook right for beginners?",
+        "answer": "Yes. It starts with fundamentals and layers in advanced workflows only after the basics are clear."
+      },
+      {
+        "question": "How long is the ebook?",
+        "answer": "The guide is 120 pages with short chapters designed for rapid implementation."
+      },
+      {
+        "question": "Do I get updates?",
+        "answer": "You get free lifetime updates whenever new templates or frameworks are added."
+      },
+      {
+        "question": "What format is it in?",
+        "answer": "You receive PDF, ePub, and Kindle-friendly formats."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Start your focused reading practice today.",
+    "body": "Join thousands of readers who turned their reading habit into a strategic advantage. Your next breakthrough starts here.",
+    "primary": "Get instant access",
+    "secondary": "See testimonials"
+  },
+  "stickyCta": "Get the ebook",
+  "ebookCard": {
+    "eyebrow": "Inside the ebook",
+    "pages": "120 pages",
+    "title": "The Focused Reader",
+    "subtitle": "A practical system for high-retention reading.",
+    "chapters": [
+      "The 4-Phase Reading Ritual",
+      "Retention Maps & Memory Hooks",
+      "Speed + Depth Calibration",
+      "Note-to-Output Templates"
+    ],
+    "bonus": "Bonus: 9 printable templates included",
+    "badge": "Designed for busy minds"
+  }
+}
